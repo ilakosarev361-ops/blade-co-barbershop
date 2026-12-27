@@ -85,3 +85,85 @@ select,input{font:16px Arial;color:var(--white);background:#201f1d;border:1px so
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 #booking .cta{width:100%;margin-top:18px;height:54px}
 #result p{margin-top:24px;white-space:pre-line;overflow-wrap:anywhere;color:white;font-size:18px}
+@media(max-width:1000px){
+ :root{--edge:5vw}
+ nav{gap:16px;font-size:14px}
+ .outline{gap:12px;padding:0 15px}
+ .base{font-size:14px;gap:18px}
+ .slides i{width:48px}
+ .slides{gap:10px}
+ .slides button:first-of-type{margin-left:4px}
+ .split{gap:4vw}
+ .intro p{font-size:17px}
+}
+@media(max-width:820px){
+ header{position:relative;z-index:2;min-height:78px}
+ .outline{margin-left:auto;margin-right:18px;height:40px}
+ #toggle{display:grid;align-content:center;justify-content:center;gap:6px;width:44px;height:44px;margin-right:-8px}
+ #toggle i{width:26px;height:1.5px;background:currentColor}
+ #toggle[aria-expanded=true] i:first-child{transform:translateY(3.75px) rotate(45deg)}
+ #toggle[aria-expanded=true] i+i{transform:translateY(-3.75px) rotate(-45deg)}
+ nav{display:none;position:absolute;top:100%;left:calc(-1 * var(--edge));width:100vw;background:#100f0e;padding:14px var(--edge) 26px;border-bottom:1px solid var(--line);font-size:18px}
+ nav.open{display:block}
+ nav a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+ .base{display:grid;grid-template-columns:1fr auto;gap:6px;padding:18px 0}
+ .slides{grid-area:1/2/3/3}
+ .split,#services{grid-template-columns:1fr;gap:36px}
+ .block p{max-width:60ch}
+ .pair img{aspect-ratio:1}
+ .pair img+img{margin-top:12%}
+ .looks{grid-template-columns:repeat(2,1fr);gap:24px 12px}
+ #reviews .grid{grid-template-columns:1fr;gap:32px}
+ .block{padding:60px 0}
+ h2{margin:18px 0 28px}
+}
+@media(max-width:620px){
+ :root{--edge:6vw}
+ .logo{font-size:21px;gap:8px}
+ .logo img{width:32px}
+ .outline{font-size:13px;margin-right:10px;padding:0 12px}
+ .outline svg{display:none}
+ .hero{min-height:720px;height:100svh}
+ .cover{top:0;width:100%;height:57%;object-position:72% center}
+ .hero:after{background:linear-gradient(#080807ee,transparent 23%,#08080720 32%,#080807 56%)}
+ .intro{margin:auto 0 0;padding:0 0 28px}
+ .label{font-size:11px;gap:13px;letter-spacing:.17em}
+ .label:before{width:36px}
+ h1{font-size:20.3vw;margin:18px 0 16px}
+ .intro p{font-size:16px;line-height:1.45}
+ .cta{height:54px;width:100%;margin-top:25px;justify-content:space-between;padding:0 20px}
+ .base{font-size:13px;gap:7px;min-height:94px}
+ .base a,.base span{gap:7px}
+ .base svg{width:17px;height:17px}
+ .slides{font-size:0;gap:8px}
+ .slides b,.slides i{display:none}
+ .slides button{width:42px;height:42px}
+ .slides button:first-of-type{margin:0}
+ #people{grid-template-columns:1fr;gap:38px}
+ #people img{aspect-ratio:1;object-position:center 36%}
+ #people button{padding:8px 0;margin-top:8px}
+ h3{margin-top:16px}
+ h2{font-size:clamp(38px,10.6vw,52px)}
+ #prices button{font-size:16px;gap:10px}
+ #prices svg{width:17px}
+ .pair img{aspect-ratio:2/3}
+ .looks{font-size:14px}
+ footer{display:block;font-size:13px}
+ footer a{display:block;margin-top:18px}
+ #booking{padding:24px 18px}
+ #booking h2{font-size:32px}
+ #booking .cta{gap:8px;font-size:15px;padding:0 14px}
+ select{padding:0 4px;font-size:15px}
+}
+@media(max-width:370px){
+ .base{font-size:11px}
+ .logo{font-size:18px}
+ .outline{padding:0 8px}
+ .intro p{font-size:14px}
+ .slides{gap:4px}
+ .fields{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ :root{scroll-behavior:auto}
+ *{transition:none!important}
+}

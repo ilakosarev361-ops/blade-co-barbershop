@@ -116,3 +116,32 @@ booking.onclose = () => {
   form.reset();
   find('#result p').textContent = '';
 };
+
+const toggle = find('#toggle');
+const menu = find('#menu');
+function setMenu(open) {
+  menu.classList.toggle('open',open);
+  toggle.setAttribute('aria-expanded',String(open));
+}
+toggle.onclick = () => setMenu(!menu.classList.contains('open'));
+document.addEventListener('click',event => {
+  if(!toggle.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown',event => {
+  if(event.key==='Escape' && menu.classList.contains('open')){
+    setMenu(false);
+    toggle.focus();
+  }
+});
+menu.addEventListener('keydown',event => {
+  if(event.key==='Tab' && !event.shiftKey && event.target===menu.lastElementChild) setMenu(false);
+});
+toggle.addEventListener('keydown',event => {
+  if (event.key==='Tab' && menu.classList.contains('open')) {
+    if (event.shiftKey) setMenu(false);
+    else {
+      event.preventDefault();
+      menu.firstElementChild.focus();
+    }
+  }
+});
