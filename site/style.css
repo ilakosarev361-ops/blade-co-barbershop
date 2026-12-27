@@ -41,3 +41,39 @@ em{font:italic .89em Georgia,serif;color:var(--sand);letter-spacing:-.07em;margi
 .slides button{border:1px solid #ffffff66;border-radius:50%;width:46px;height:46px;color:white;display:grid;place-items:center}
 .slides button:first-of-type{transform:rotate(180deg);margin-left:18px}
 .slides button:hover{border-color:var(--sand);color:var(--sand)}
+.block,footer{margin:0 var(--edge);padding:clamp(72px,8vw,156px) 0;border-top:1px solid var(--line)}
+.split,.grid,.pair{display:grid;grid-template-columns:4fr 5fr;gap:7vw;align-items:center}
+.block img{display:block;width:100%;object-fit:cover;aspect-ratio:4/3}
+#about img{height:clamp(390px,39vw,680px);object-position:50% 62%}
+h2,h3{font:normal clamp(48px,5.1vw,106px)/1.12 Oswald;text-transform:uppercase;margin:26px 0 42px}
+h3{font-size:30px;margin:20px 0 8px}
+.block p,dialog p,footer{color:#c1bdb5;max-width:48ch;line-height:1.65;font-size:clamp(16px,1.22vw,21px)}
+p+p{margin-top:16px}
+#services{align-items:start;grid-template-columns:3fr 5fr}
+#prices button,#photo div,footer{display:flex;align-items:center;justify-content:space-between}
+#prices button{width:100%;border-bottom:1px solid var(--line);padding:22px 0;text-align:left;font-size:clamp(18px,1.6vw,32px);gap:20px}
+#prices button:first-child{padding-top:0}
+#prices b{margin-left:auto;font-weight:400;white-space:nowrap;color:var(--sand)}
+small{display:block;font:14px Arial;color:#b9b4ac;margin-top:8px}
+.grid{grid-template-columns:repeat(3,1fr);gap:2vw;align-items:start}
+.grid img{aspect-ratio:4/5}
+#people img{filter:saturate(.58)}
+#people button,#contacts a{display:inline-block;margin-top:18px;color:var(--sand);border-bottom:1px solid}
+.looks{grid-template-columns:repeat(4,1fr);gap:1vw}
+.looks button{text-align:left}
+.looks img{margin-bottom:14px}
+.looks button:hover img{opacity:.82}
+.pair{gap:12px;grid-template-columns:1fr 1fr}
+.pair img{aspect-ratio:2/3}
+.pair img+img{margin-top:30%}
+blockquote{border-top:1px solid var(--line);margin:0;padding:24px 12px 0 0;font:clamp(19px,1.58vw,30px)/1.5 Georgia,serif}
+cite{display:block;color:var(--sand);font:16px Arial;margin-top:24px}
+footer{padding:36px 0;max-width:none;gap:30px;font-size:14px}
+footer a{white-space:nowrap}
+dialog{background:#151412;color:var(--white);border:1px solid var(--line);padding:0;width:min(520px,92vw)}
+dialog::backdrop{background:#000c}
+body:has(dialog[open]){overflow:hidden}
+.close,#photo button{font-size:28px;width:46px;height:46px}
+.close{position:absolute;right:6px;top:6px;background:#111d}
+#photo img{width:100%;max-height:72svh;object-fit:contain;display:block}
+#photo div{padding:8px}
