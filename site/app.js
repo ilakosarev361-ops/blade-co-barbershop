@@ -58,3 +58,61 @@ photo.onkeydown = e => {
   if(e.key==='ArrowLeft') showLook(current-1);
 };
 all('.close').forEach(btn => btn.onclick = () => btn.closest('dialog').close());
+
+const booking = find('#booking');
+const form = find('#booking form');
+const { service, person, date, time, guest } = form.elements;
+const result = find('#result');
+services.forEach(([name],i) => service.add(new Option(name,i)));
+person.add(new Option('Любой мастер','any'));
+team.forEach(([name],i) => person.add(new Option(name,i)));
+function setDates() {
+  const local = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow'}).format(new Date());
+  const day = new Date(local+'T12:00:00+03:00');
+  date.replaceChildren();
+  for(let i=1;i<=21;i++){
+    day.setUTCDate(day.getUTCDate()+1);
+    const label = day.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'short',timeZone:'Europe/Moscow'});
+    date.add(new Option(label,day.toISOString().slice(0,10)));
+  }
+}
+function price() {
+  const [,minutes,cost] = services[service.value];
+  find('#total').textContent = minutes+' мин · '+money(cost);
+  const old = time.value;
+  time.replaceChildren();
+  for(let m=600; m+minutes<=1320; m+=30){
+    const value = Math.floor(m/60)+(m%60?':30':':00');
+    time.add(new Option(value,value,false,old===value));
+  }
+}
+service.onchange = price;
+all('[data-book]').forEach(btn => btn.onclick = () => {
+  form.reset();
+  service.value = btn.dataset.service || '0';
+  person.value = btn.dataset.person || 'any';
+  time.replaceChildren();
+  setDates();
+  price();
+  find('#bookTitle').textContent = 'Онлайн-запись';
+  result.hidden = true;
+  form.hidden = false;
+  booking.showModal();
+  booking.scrollTop = 0;
+});
+form.onsubmit = event => {
+  event.preventDefault();
+  const master = person.value === 'any' ? team[date.selectedIndex % team.length][0] : team[person.value][0];
+  find('#result p').textContent = guest.value.trim()+', вот ваш план визита.\n\n'+
+    services[service.value][0]+' · '+master+'\n'+date.selectedOptions[0].text+' в '+time.value+
+    '\n'+find('#total').textContent+'\nКазань, ул. Баумана, 47';
+  find('#bookTitle').textContent = 'Демозапись готова';
+  form.hidden = true;
+  result.hidden = false;
+  find('#result button').focus();
+};
+find('#result button').onclick = () => booking.close();
+booking.onclose = () => {
+  form.reset();
+  find('#result p').textContent = '';
+};

@@ -82,6 +82,23 @@
 <footer>Демопроект. История, мастера, отзывы и цены вымышлены. Адрес приведён для примера.<a href="#top">Наверх ↑</a></footer>
 <dialog id="photo" aria-label="Просмотр стрижки"><button class="close" aria-label="Закрыть">×</button><img alt=""><div><button aria-label="Назад">←</button><span></span><button aria-label="Вперёд">→</button></div></dialog>
 </main>
+<dialog id="booking" aria-labelledby="bookTitle">
+<button class="close" aria-label="Закрыть">×</button>
+<div class="label">Деморежим</div>
+<h2 id="bookTitle">Онлайн-запись</h2>
+<p>Учебная форма. Данные не отправляются, время не бронируется.</p>
+<form>
+<label>Услуга<select name="service"></select></label>
+<label>Мастер<select name="person"></select></label>
+<div class="fields">
+<label>Дата<select name="date"></select></label>
+<label>Время в Казани<select name="time"></select></label>
+</div>
+<label>Ваше имя<input name="guest" placeholder="Например, Илья" required maxlength="45" pattern=".*\S.*" autocomplete="given-name"></label>
+<div id="total" aria-live="polite"></div>
+<button class="cta">Оформить демозапись <svg><use href="#go"/></svg></button>
+</form>
+<div id="result" hidden><p></p><button class="cta">Готово</button></div>
+</dialog>
 </body>
 </html>
-
