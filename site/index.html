@@ -1,104 +1,207 @@
 <!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blade &amp; Co. — Барбершоп в Казани</title>
-<meta name="description" content="Демонстрационный сайт барбершопа в Казани. Мужские стрижки, оформление бороды и классическое бритьё.">
-<link rel="icon" href="assets/mark.svg">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blade &amp; Co. — Барбершоп в Казани</title>
+    <meta
+      name="description"
+      content="Демонстрационный сайт барбершопа в Казани. Мужские стрижки, оформление бороды и классическое бритьё."
+    />
+    <link rel="icon" href="assets/mark.svg" />
 
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
-</head>
-<body>
-<svg class="defs" aria-hidden="true"><defs>
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
-<symbol id="go" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></symbol>
-<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
-<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l5 3"/></symbol>
-</defs></svg>
-<main>
-<section id="top" class="hero">
-<img class="cover" src="assets/21.webp" fetchpriority="high" alt="Машинки и ножницы на столе барбера">
-<header>
-<a href="#top" class="logo"><img src="assets/mark.svg" alt="">Blade &amp; Co.</a>
-<nav id="menu"><a href="#about">О нас</a><a href="#services">Услуги</a><a href="#team">Мастера</a><a href="#gallery">Галерея</a><a href="#contacts">Контакты</a></nav>
-<button class="outline" data-book>Записаться <svg><use href="#go"/></svg></button>
-<button id="toggle" aria-expanded="false" aria-label="Меню" aria-controls="menu"><i></i><i></i></button>
-</header>
-<div class="intro">
-<div class="label">Барбершоп в Казани</div>
-<h1>Blade <em>&amp;</em> Co.</h1>
-<p>Мужские стрижки, оформление бороды<br>и классическое бритьё.</p>
-<button class="cta" data-book>Записаться онлайн <svg><use href="#go"/></svg></button>
-</div>
-<div class="base">
-<a href="#contacts"><svg><use href="#pin"/></svg>ул. Баумана, 47</a>
-<span><svg><use href="#clock"/></svg>Ежедневно, 10:00 — 22:00</span>
-<div class="slides"><b aria-live="polite">01</b><i></i>03
-<button aria-label="Предыдущее фото"><svg><use href="#arrow"/></svg></button>
-<button aria-label="Следующее фото"><svg><use href="#arrow"/></svg></button></div>
-</div>
-</section>
-<section id="about" class="split block">
-<div><div class="label">История</div><h2>С одного кресла</h2>
-<p>Сначала было одно кресло у окна и большое зеркало в деревянной раме. Пока один из нас стриг, второй варил кофе и записывал гостей в тетрадь.</p>
-<p>Теперь за соседними зеркалами работают трое. А первое кресло по-прежнему у окна. Здесь лучше всего видно, как лежат волосы при дневном свете.</p></div>
-<img loading="lazy" src="assets/26.webp" alt="Ряд кожаных кресел в барбершопе">
-</section>
-<section class="block split" id="services">
-<div><div class="label">Прайс-лист</div><h2>Услуги</h2>
-<p>Время указано с учётом консультации. Выберите услугу, чтобы перейти к записи.</p></div>
-<div id="prices"></div>
-</section>
-<section class="block" id="team">
-<div class="label">Команда</div><h2>Мастера</h2>
-<div class="grid" id="people"></div>
-</section>
-<section class="block" id="gallery">
-<div class="label">Галерея</div><h2>Варианты стрижек</h2>
-<div class="grid looks"></div>
-</section>
-<section class="block split" id="space">
-<div><div class="label">Атмосфера</div><h2>Время для себя</h2>
-<p>За дверью остаётся шум Баумана. Внутри пахнет кофе и сандалом, играет соул. Перед бритьём прогреваем кожу горячим полотенцем, а в конце прикладываем прохладный компресс.</p>
-<p>Если хочется провести час в тишине, просто скажите об этом мастеру.</p></div>
-<div class="pair"><img loading="lazy" src="assets/19.webp" alt="Гость во время бритья"><img loading="lazy" src="assets/45.webp" alt="Работа машинкой крупным планом"></div>
-</section>
-<section class="block" id="reviews">
-<div class="label">Вымышленные примеры</div><h2>Отзывы</h2>
-<div class="grid">
-<blockquote>«Показал, как волосы торчат у висков через неделю после стрижки. Артём оставил там чуть больше длины, и теперь всё ложится само».<cite>Михаил</cite></blockquote>
-<blockquote>«Долго отращивал бороду и переживал за длину. Сначала договорились, где пройдёт контур. Убрали буквально пару миллиметров».<cite>Денис</cite></blockquote>
-<blockquote>«Зашёл с фотографией стрижки. Попробовали две укладки, а потом я сам повторил одну из них у зеркала. Дома тоже получилось».<cite>Роман</cite></blockquote>
-</div></section>
-<section class="split block" id="contacts">
-<div><div class="label">Контакты</div><h2>Казань<br>ул. Баумана, 47</h2>
-<p>Ежедневно с 10:00 до 22:00</p>
-<p><a href="https://yandex.ru/maps/?text=Казань%20Баумана%2047" target="_blank" rel="noopener">Показать адрес на карте ↗</a></p>
-<button class="cta" data-book>Записаться онлайн <svg><use href="#go"/></svg></button></div>
-<img src="assets/18.webp" loading="lazy" alt="Зеркала и рабочие места в зале">
-</section>
-<footer>Демопроект. История, мастера, отзывы и цены вымышлены. Адрес приведён для примера.<a href="#top">Наверх ↑</a></footer>
-<dialog id="photo" aria-label="Просмотр стрижки"><button class="close" aria-label="Закрыть">×</button><img alt=""><div><button aria-label="Назад">←</button><span></span><button aria-label="Вперёд">→</button></div></dialog>
-</main>
-<dialog id="booking" aria-labelledby="bookTitle">
-<button class="close" aria-label="Закрыть">×</button>
-<div class="label">Деморежим</div>
-<h2 id="bookTitle">Онлайн-запись</h2>
-<p>Учебная форма. Данные не отправляются, время не бронируется.</p>
-<form>
-<label>Услуга<select name="service"></select></label>
-<label>Мастер<select name="person"></select></label>
-<div class="fields">
-<label>Дата<select name="date"></select></label>
-<label>Время в Казани<select name="time"></select></label>
-</div>
-<label>Ваше имя<input name="guest" placeholder="Например, Илья" required maxlength="45" pattern=".*\S.*" autocomplete="given-name"></label>
-<div id="total" aria-live="polite"></div>
-<button class="cta">Оформить демозапись <svg><use href="#go"/></svg></button>
-</form>
-<div id="result" hidden><p></p><button class="cta">Готово</button></div>
-</dialog>
-</body>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <svg class="defs" aria-hidden="true">
+      <defs>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" /></symbol>
+        <symbol id="go" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14" /></symbol>
+        <symbol id="pin" viewBox="0 0 24 24">
+          <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+          <circle cx="12" cy="10" r="2.7" />
+        </symbol>
+        <symbol id="clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 5v7l5 3" />
+        </symbol>
+      </defs>
+    </svg>
+    <main>
+      <section id="top" class="hero">
+        <img
+          class="cover"
+          src="assets/21.webp"
+          srcset="assets/tools-mobile.webp 960w, assets/21.webp 1920w"
+          sizes="(max-width: 620px) 100vw, 84vw"
+          fetchpriority="high"
+          alt="Машинки и ножницы на столе барбера"
+        />
+        <header>
+          <a href="#top" class="logo"><img src="assets/mark.svg" alt="" />Blade &amp; Co.</a>
+          <nav id="menu">
+            <a href="#about">О нас</a><a href="#services">Услуги</a><a href="#team">Мастера</a
+            ><a href="#gallery">Галерея</a><a href="#contacts">Контакты</a>
+          </nav>
+          <button class="outline" data-book>
+            Записаться <svg><use href="#go" /></svg>
+          </button>
+          <button id="toggle" aria-expanded="false" aria-label="Меню" aria-controls="menu">
+            <i></i><i></i>
+          </button>
+        </header>
+        <div class="intro">
+          <div class="label">Барбершоп в Казани</div>
+          <h1>Blade <em>&amp;</em> Co.</h1>
+          <p>Мужские стрижки, оформление бороды<br />и классическое бритьё.</p>
+          <button class="cta" data-book>
+            Записаться онлайн <svg><use href="#go" /></svg>
+          </button>
+        </div>
+        <div class="base">
+          <a href="#contacts"
+            ><svg><use href="#pin" /></svg>ул. Баумана, 47</a
+          >
+          <span
+            ><svg><use href="#clock" /></svg>Ежедневно, 10:00 — 22:00</span
+          >
+          <div class="slides">
+            <b aria-live="polite">01</b><i></i>03
+            <button aria-label="Предыдущее фото">
+              <svg><use href="#arrow" /></svg>
+            </button>
+            <button aria-label="Следующее фото">
+              <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="about" class="split block">
+        <div>
+          <div class="label">История</div>
+          <h2>С одного кресла</h2>
+          <p>
+            Сначала было одно кресло у окна и большое зеркало в деревянной раме. Пока один из нас стриг,
+            второй варил кофе и записывал гостей в тетрадь.
+          </p>
+          <p>
+            Теперь за соседними зеркалами работают трое. А первое кресло по-прежнему у окна. Здесь лучше всего
+            видно, как лежат волосы при дневном свете.
+          </p>
+        </div>
+        <img loading="lazy" src="assets/26.webp" alt="Ряд кожаных кресел в барбершопе" />
+      </section>
+      <section class="block split" id="services">
+        <div>
+          <div class="label">Прайс-лист</div>
+          <h2>Услуги</h2>
+          <p>Время указано с учётом консультации. Выберите услугу, чтобы перейти к записи.</p>
+        </div>
+        <div id="prices"></div>
+      </section>
+      <section class="block" id="team">
+        <div class="label">Команда</div>
+        <h2>Мастера</h2>
+        <div class="grid" id="people"></div>
+      </section>
+      <section class="block" id="gallery">
+        <div class="label">Галерея</div>
+        <h2>Варианты стрижек</h2>
+        <div class="grid looks"></div>
+      </section>
+      <section class="block split" id="space">
+        <div>
+          <div class="label">Атмосфера</div>
+          <h2>Время для себя</h2>
+          <p>
+            За дверью остаётся шум Баумана. Внутри пахнет кофе и сандалом, играет соул. Перед бритьём
+            прогреваем кожу горячим полотенцем, а в конце прикладываем прохладный компресс.
+          </p>
+          <p>Если хочется провести час в тишине, просто скажите об этом мастеру.</p>
+        </div>
+        <div class="pair">
+          <img loading="lazy" src="assets/19.webp" alt="Гость во время бритья" /><img
+            loading="lazy"
+            src="assets/45.webp"
+            alt="Работа машинкой крупным планом"
+          />
+        </div>
+      </section>
+      <section class="block" id="reviews">
+        <div class="label">Вымышленные примеры</div>
+        <h2>Отзывы</h2>
+        <div class="grid">
+          <blockquote>
+            «Показал, как волосы торчат у висков через неделю после стрижки. Артём оставил там чуть больше
+            длины, и теперь всё ложится само».<cite>Михаил</cite>
+          </blockquote>
+          <blockquote>
+            «Долго отращивал бороду и переживал за длину. Сначала договорились, где пройдёт контур. Убрали
+            буквально пару миллиметров».<cite>Денис</cite>
+          </blockquote>
+          <blockquote>
+            «Зашёл с фотографией стрижки. Попробовали две укладки, а потом я сам повторил одну из них у
+            зеркала. Дома тоже получилось».<cite>Роман</cite>
+          </blockquote>
+        </div>
+      </section>
+      <section class="split block" id="contacts">
+        <div>
+          <div class="label">Контакты</div>
+          <h2>Казань<br />ул. Баумана, 47</h2>
+          <p>Ежедневно с 10:00 до 22:00</p>
+          <p>
+            <a href="https://yandex.ru/maps/?text=Казань%20Баумана%2047" target="_blank" rel="noopener"
+              >Показать адрес на карте ↗</a
+            >
+          </p>
+          <button class="cta" data-book>
+            Записаться онлайн <svg><use href="#go" /></svg>
+          </button>
+        </div>
+        <img src="assets/18.webp" loading="lazy" alt="Зеркала и рабочие места в зале" />
+      </section>
+      <footer>
+        Демопроект. История, мастера, отзывы и цены вымышлены. Адрес приведён для примера.<a href="#top"
+          >Наверх ↑</a
+        >
+      </footer>
+      <dialog id="photo" aria-label="Просмотр стрижки">
+        <button class="close" aria-label="Закрыть">×</button><img alt="" />
+        <div><button aria-label="Назад">←</button><span></span><button aria-label="Вперёд">→</button></div>
+      </dialog>
+    </main>
+    <dialog id="booking" aria-labelledby="bookTitle">
+      <button class="close" aria-label="Закрыть">×</button>
+      <div class="label">Деморежим</div>
+      <h2 id="bookTitle">Онлайн-запись</h2>
+      <p>Учебная форма. Данные не отправляются, время не бронируется.</p>
+      <form>
+        <label>Услуга<select name="service"></select></label>
+        <label>Мастер<select name="person"></select></label>
+        <div class="fields">
+          <label>Дата<select name="date"></select></label>
+          <label>Время в Казани<select name="time"></select></label>
+        </div>
+        <label
+          >Ваше имя<input
+            name="guest"
+            placeholder="Например, Илья"
+            required
+            maxlength="45"
+            pattern=".*\S.*"
+            autocomplete="given-name"
+        /></label>
+        <div id="total" aria-live="polite"></div>
+        <button class="cta">
+          Оформить демозапись <svg><use href="#go" /></svg>
+        </button>
+      </form>
+      <div id="result" hidden>
+        <p></p>
+        <button class="cta">Готово</button>
+      </div>
+    </dialog>
+  </body>
 </html>

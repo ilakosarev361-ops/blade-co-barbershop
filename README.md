@@ -21,3 +21,22 @@
 - 42.webp — [Michael DeMoya](https://unsplash.com/photos/Q82AM6BWBPM)
 - 34.webp — [Ahmad Ebadi](https://unsplash.com/photos/zAsMbiVW5-M)
 - 45.webp — [Salah Regouane](https://unsplash.com/photos/MRCdF3qUbp0)
+- tools-mobile.webp — уменьшенный вариант снимка Andrea Donato (21.webp).
+
+## Обновление
+
+[Посмотреть сайт](https://ilakosarev361-ops.github.io/blade-co-barbershop/) · [Статус публикации](https://github.com/ilakosarev361-ops/blade-co-barbershop/actions)
+
+В site/index.html находятся тексты, в site/style.css — оформление. Массивы services, team и looks в site/app.js задают услуги, мастеров и галерею. Название в HTML записано через `&amp;`. Форма показывает итог визита только в браузере. Время указано для Казани, доступны следующие 21 день начиная с завтра.
+
+Проверьте страницу локально и отправьте изменения из ветки main.
+
+```sh
+node --check site/app.js
+git add site
+git diff --cached --check
+git commit -m "Обновить услуги и стоимость"
+git push origin main
+```
+
+GitHub Actions публикует только папку site. Для работы на другом компьютере нужен вход в GitHub с правом записи. Если публикация завершилась ошибкой, откройте журнал Publish barbershop в Actions. Чтобы отменить изменение, создайте обратный коммит через `git revert SHA` и отправьте его обычным push.
