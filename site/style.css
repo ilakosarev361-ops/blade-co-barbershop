@@ -1,0 +1,43 @@
+@font-face{font-family:Anton;src:url(assets/anton.ttf);font-display:swap}
+@font-face{font-family:Oswald;src:url(assets/oswald.ttf);font-display:swap}
+:root{--ink:#0b0b0a;--sand:#dfbc8b;--white:#f6f2e9;--line:#ffffff30;--edge:6.25vw;color-scheme:dark;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}
+body{background:var(--ink);color:var(--white);font:16px/1.5 Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;transition:color .2s,background .2s}
+button{background:none;border:none;padding:0;cursor:pointer;font:inherit}
+button:hover,a:hover{color:var(--sand)}
+:focus-visible{outline:2px solid var(--sand);outline-offset:4px}
+svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.55;flex:none}
+.defs{position:absolute;width:0;height:0}
+.hero{height:100svh;min-height:660px;position:relative;isolation:isolate;display:flex;flex-direction:column;padding:0 var(--edge);background:#080807}
+.cover,.hero:after{position:absolute;inset:0 0 0 auto;width:84%;height:100%;object-fit:cover;object-position:60% 50%;z-index:-2}
+.hero:after{content:"";width:100%;z-index:-1;background:linear-gradient(90deg,#080807 16%,#080807ed 26%,#080807a3 43%,transparent 69%),linear-gradient(#050403cc,transparent 30%,transparent 63%,#080807ed)}
+header,.logo,nav,.base,.base a,.base span,.slides,.outline,.cta,.label{display:flex;align-items:center}
+header,.base{justify-content:space-between;min-height:clamp(92px,12vh,122px)}
+header{border-bottom:1px solid var(--line)}
+.logo{font:26px Anton;text-transform:uppercase;gap:12px;white-space:nowrap}
+.logo img{width:41px}
+nav{gap:clamp(22px,3vw,60px);font-size:15px}
+.outline,.cta{gap:26px;padding:0 24px;height:47px;font-size:14px;font-weight:600;justify-content:center}
+.outline{border:1px solid var(--sand);color:var(--sand)}
+.outline:hover,.cta{background:var(--sand);color:#110f0b}
+.outline svg{width:16px}
+#toggle{display:none}
+.intro{margin:auto 0;padding:48px 0}
+.label{color:var(--sand);font-size:13px;font-weight:600;letter-spacing:.21em;text-transform:uppercase;gap:19px}
+.label:before{content:"";width:54px;height:1px;background:currentColor}
+h1{font:normal min(11.25vw,21vh)/1.12 Anton;text-transform:uppercase;letter-spacing:-.025em;margin:.2em 0 .16em -.014em;white-space:nowrap}
+em{font:italic .89em Georgia,serif;color:var(--sand);letter-spacing:-.07em;margin:0 .04em 0 -.04em}
+.intro p{font-size:clamp(18px,1.45vw,26px);color:#e1ded7;line-height:1.55}
+.cta{width:fit-content;height:60px;padding:0 30px;gap:36px;font-size:16px;margin-top:38px}
+.cta:hover{background:#f2d5ab;color:#111}
+.base{border-top:1px solid var(--line);font-size:15px;gap:3vw}
+.base a,.base span{gap:12px}
+.base a svg,.base span svg{color:var(--sand)}
+.slides{margin-left:auto;gap:16px;font-size:14px;color:#b5aea4;font-variant-numeric:tabular-nums}
+.slides b{color:var(--sand);font-size:18px;font-weight:400}
+.slides i{background:linear-gradient(to right,var(--sand) var(--progress,33.33%),#ffffff55 0);height:1px;width:94px}
+.slides button{border:1px solid #ffffff66;border-radius:50%;width:46px;height:46px;color:white;display:grid;place-items:center}
+.slides button:first-of-type{transform:rotate(180deg);margin-left:18px}
+.slides button:hover{border-color:var(--sand);color:var(--sand)}
